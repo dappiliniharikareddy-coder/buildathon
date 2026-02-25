@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="sidebar">
+    <a href="/dashboard">Dashboard</a>
+</div>
+
+<div class="content">
+    <h2>Efficiency Chart</h2>
+    <canvas id="myChart"></canvas>
+</div>
+
+<script>
+var ctx = document.getElementById('myChart').getContext('2d');
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['Pending', 'Completed'],
+        datasets: [{
+            data: [{{pending}}, {{completed}}],
+            backgroundColor: ['#ffadad','#caffbf']
+        }]
+    }
+});
+</script>
